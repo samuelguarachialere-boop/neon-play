@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NeonPlay | Tienda de Videojuegos</title>
+
+  <!-- Bootstrap 5 y fuentes (CDN) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Rajdhani:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* ===== VARIABLES DE COLOR ===== */
+    :root {
+      --negro: #07040d;
+      --violeta-oscuro: #14082a;
+      --panel: #1b0d38;
+      --neon: #b537ff;
+      --neon-claro: #d98cff;
+      --texto: #ece6f7;
+    }
+
+    /* ===== BASE ===== */
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--negro);
+      color: var(--texto);
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1.1rem;
+    }
+    section[id] { scroll-margin-top: 70px; }
+    a { color: var(--neon-claro); text-decoration: none; }
+    a:hover { color: #fff; text-shadow: 0 0 8px var(--neon); }
+
+    /* ===== NAVBAR ===== */
+    .barra-neon {
+      background: rgba(7, 4, 13, 0.92);
+      border-bottom: 1px solid var(--neon);
+      box-shadow: 0 0 15px rgba(181, 55, 255, 0.4);
+    }
+    .logo {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 900;
+      letter-spacing: 2px;
+      color: #fff;
+    }
+    .logo span { color: var(--neon); text-shadow: 0 0 10px var(--neon); }
+    .nav-link { font-weight: 600; transition: color 0.3s, text-shadow 0.3s; }
+    .nav-link:hover { color: var(--neon-claro); text-shadow: 0 0 8px var(--neon); }
+
+    /* ===== BOTONES ===== */
+    .btn-neon {
+      background: var(--neon);
+      color: #fff;
+      border: 1px solid var(--neon);
+      font-weight: 600;
+      box-shadow: 0 0 12px rgba(181, 55, 255, 0.6);
+      transition: all 0.3s;
+    }
+    .btn-neon:hover {
+      background: #fff;
+      color: var(--negro);
+      box-shadow: 0 0 22px var(--neon);
+    }
+    .btn-outline-neon {
+      background: transparent;
+      color: var(--neon-claro);
+      border: 1px solid var(--neon);
+      transition: all 0.3s;
+    }
+    .btn-outline-neon:hover {
+      background: var(--neon);
+      color: #fff;
+      box-shadow: 0 0 18px var(--neon);
+    }
+    .btn-filtro {
+      background: transparent;
+      color: var(--texto);
+      border: 1px solid #4a2a7a;
+      margin: 3px;
+      transition: all 0.3s;
+    }
+    .btn-filtro:hover, .btn-filtro.activo {
+      border-color: var(--neon);
+      color: #fff;
+      background: var(--neon);
+      box-shadow: 0 0 12px var(--neon);
+    }
+
+    /* ===== HERO (INICIO) ===== */
+    .hero {
+      min-height: 100vh;
+      padding-top: 80px;
+      background:
+        radial-gradient(circle at 50% 40%, rgba(181, 55, 255, 0.35), transparent 60%),
+        linear-gradient(180deg, var(--negro), var(--violeta-oscuro));
+    }
+    .titulo-neon {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 900;
+      font-size: clamp(2rem, 6vw, 4.2rem);
+      color: #fff;
+      text-shadow: 0 0 10px var(--neon), 0 0 30px var(--neon);
+      margin-bottom: 1rem;
+    }
+    .hero .lead { max-width: 560px; }
+
+    /* ===== SECCIONES ===== */
+    .seccion { padding: 80px 0; }
+    .seccion-alt { background: var(--violeta-oscuro); }
+    .titulo-seccion {
+      font-family: 'Orbitron', sans-serif;
+      text-align: center;
+      color: var(--neon-claro);
+      text-shadow: 0 0 12px var(--neon);
+      margin-bottom: 2.5rem;
+    }
+
+    /* ===== TARJETAS DE JUEGOS ===== */
+    .juego-card {
+      background: var(--panel);
+      border: 1px solid #3a1d66;
+      border-radius: 12px;
+      overflow: hidden;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+    }
+    .juego-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--neon);
+      box-shadow: 0 0 22px rgba(181, 55, 255, 0.6);
+    }
+    .juego-portada {
+      height: 160px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.5rem;
+      position: relative;
+      background-size: cover;
+      background-position: center;
+    }
+    .juego-info { padding: 16px; display: flex; flex-direction: column; flex-grow: 1; }
+    .juego-info h3 { font-family: 'Orbitron', sans-serif; font-size: 1rem; color: #fff; }
+    .juego-info p { font-size: 0.98rem; color: #c9bde0; flex-grow: 1; }
+    .precio { font-size: 1.3rem; font-weight: 700; color: var(--neon-claro); }
+    .precio-viejo { text-decoration: line-through; color: #8b7ba8; margin-left: 8px; font-size: 1rem; }
+    .etiqueta-oferta {
+      position: absolute; top: 10px; right: 10px;
+      background: var(--neon); color: #fff;
+      padding: 2px 10px; border-radius: 20px; font-weight: 700; font-size: 0.9rem;
+      box-shadow: 0 0 10px var(--neon);
+    }
+
+    /* ===== CATEGORÍAS ===== */
+    .categoria-card {
+      width: 100%;
+      background: var(--panel);
+      border: 1px solid #3a1d66;
+      border-radius: 12px;
+      padding: 28px 10px;
+      font-size: 2.5rem;
+      color: var(--texto);
+      transition: all 0.3s;
+    }
+    .categoria-card span {
+      display: block;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.95rem;
+      margin-top: 8px;
+    }
+    .categoria-card:hover {
+      border-color: var(--neon);
+      box-shadow: 0 0 20px rgba(181, 55, 255, 0.6);
+      transform: scale(1.04);
+    }
+
+    /* ===== FORMULARIO ===== */
+    .input-neon {
+      background: var(--panel);
+      color: var(--texto);
+      border: 1px solid #4a2a7a;
+    }
+    .input-neon:focus {
+      background: var(--panel);
+      color: #fff;
+      border-color: var(--neon);
+      box-shadow: 0 0 12px rgba(181, 55, 255, 0.7);
+    }
+    .input-neon::placeholder { color: #8b7ba8; }
+    .error-texto { color: #ff6b9a; font-size: 0.95rem; min-height: 1.2em; }
+    .input-neon.invalido { border-color: #ff6b9a; }
+
+    /* ===== CARRITO, MODAL Y TOAST ===== */
+    .panel-neon {
+      background: var(--violeta-oscuro);
+      color: var(--texto);
+      border: 1px solid var(--neon);
+      box-shadow: 0 0 25px rgba(181, 55, 255, 0.5);
+    }
+    .item-carrito {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 8px; padding: 10px 0; border-bottom: 1px solid #3a1d66;
+    }
+    .item-carrito .nombre { font-weight: 600; flex: 1; }
+    .cantidad-ctrl button {
+      background: transparent; color: var(--neon-claro);
+      border: 1px solid var(--neon); border-radius: 4px; width: 28px;
+    }
+    .cantidad-ctrl button:hover { background: var(--neon); color: #fff; }
+    .btn-eliminar { background: none; border: none; color: #ff6b9a; font-size: 1.2rem; }
+    .total-carrito { font-size: 1.4rem; padding: 14px 0; text-align: right; }
+    .total-carrito strong { color: var(--neon-claro); text-shadow: 0 0 8px var(--neon); }
+    .toast-neon {
+      background: var(--panel); color: #fff;
+      border: 1px solid var(--neon); box-shadow: 0 0 18px var(--neon);
+    }
+
+    /* ===== FOOTER ===== */
+    .footer-neon {
+      background: var(--negro);
+      border-top: 1px solid var(--neon);
+      box-shadow: 0 -4px 20px rgba(181, 55, 255, 0.3);
+      padding: 50px 0 25px;
+    }
+    .footer-neon h5 { color: var(--neon-claro); }
+    .footer-neon li { margin-bottom: 6px; }
+    .copy { color: #8b7ba8; font-size: 0.95rem; }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      .seccion { padding: 60px 0; }
+      .juego-portada { height: 130px; }
+      .hero .btn { display: block; margin: 10px auto !important; max-width: 240px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ENCABEZADO / NAVEGACIÓN -->
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top barra-neon">
+      <div class="container">
+        <a class="navbar-brand logo" href="#inicio">NEON<span>PLAY</span></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-label="Abrir menú">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menu">
+          <ul class="navbar-nav mx-auto">
+            <li class="nav-item"><a class="nav-link" href="#inicio">Inicio</a></li>
+            <li class="nav-item"><a class="nav-link" href="#catalogo">Catálogo</a></li>
+            <li class="nav-item"><a class="nav-link" href="#categorias">Categorías</a></li>
+            <li class="nav-item"><a class="nav-link" href="#ofertas">Ofertas</a></li>
+            <li class="nav-item"><a class="nav-link" href="#destacados">Destacados</a></li>
+            <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+          </ul>
+          <button class="btn btn-neon" data-bs-toggle="offcanvas" data-bs-target="#carrito">
+            🛒 Carrito <span class="badge bg-light text-dark" id="contador-carrito">0</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 1. INICIO -->
+    <section id="inicio" class="hero d-flex align-items-center">
+      <div class="container text-center">
+        <h1 class="titulo-neon">Sube de nivel tu colección</h1>
+        <p class="lead mx-auto mb-4">Los mejores videojuegos al mejor precio. Elige tu próxima aventura.</p>
+        <a href="#catalogo" class="btn btn-neon btn-lg me-2">Ver catálogo</a>
+        <a href="#ofertas" class="btn btn-outline-neon btn-lg">Ver ofertas</a>
+      </div>
+    </section>
+
+    <!-- 2. CATÁLOGO -->
+    <section id="catalogo" class="seccion">
+      <div class="container">
+        <h2 class="titulo-seccion">Catálogo</h2>
+        <div class="row justify-content-center mb-3">
+          <div class="col-md-6">
+            <input type="search" id="buscador" class="form-control input-neon" placeholder="Buscar videojuego...">
+          </div>
+        </div>
+        <!-- Filtros por categoría (se activan desde aquí o desde la sección Categorías) -->
+        <div class="text-center mb-4" id="filtros">
+          <button class="btn btn-filtro activo" data-categoria="todos">Todos</button>
+          <button class="btn btn-filtro" data-categoria="accion">Acción</button>
+          <button class="btn btn-filtro" data-categoria="aventura">Aventura</button>
+          <button class="btn btn-filtro" data-categoria="deportes">Deportes</button>
+          <button class="btn btn-filtro" data-categoria="terror">Terror</button>
+          <button class="btn btn-filtro" data-categoria="carreras">Carreras</button>
+          <button class="btn btn-filtro" data-categoria="estrategia">Estrategia</button>
+        </div>
+        <div class="row g-4" id="lista-catalogo"></div>
+      </div>
+    </section>
+
+    <!-- 3. CATEGORÍAS -->
+    <section id="categorias" class="seccion seccion-alt">
+      <div class="container">
+        <h2 class="titulo-seccion">Categorías</h2>
+        <div class="row g-3 text-center">
+          <div class="col-6 col-md-4"><button class="categoria-card" data-categoria="accion">⚔️<span>Acción</span></button></div>
+          <div class="col-6 col-md-4"><button class="categoria-card" data-categoria="aventura">🧭<span>Aventura</span></button></div>
+          <div class="col-6 col-md-4"><button class="categoria-card" data-categoria="deportes">⚽<span>Deportes</span></button></div>
+          <div class="col-6 col-md-4"><button class="categoria-card" data-categoria="terror">👻<span>Terror</span></button></div>
+          <div class="col-6 col-md-4"><button class="categoria-card" data-categoria="carreras">🏎️<span>Carreras</span></button></div>
+          <div class="col-6 col-md-4"><button class="categoria-card" data-categoria="estrategia">♟️<span>Estrategia</span></button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. OFERTAS -->
+    <section id="ofertas" class="seccion">
+      <div class="container">
+        <h2 class="titulo-seccion">Ofertas</h2>
+        <div class="row g-4" id="lista-ofertas"></div>
+      </div>
+    </section>
+
+    <!-- 5. PRODUCTOS DESTACADOS -->
+    <section id="destacados" class="seccion seccion-alt">
+      <div class="container">
+        <h2 class="titulo-seccion">Productos destacados</h2>
+        <div class="row g-4" id="lista-destacados"></div>
+      </div>
+    </section>
+
+    <!-- 6. CONTACTO -->
+    <section id="contacto" class="seccion">
+      <div class="container">
+        <h2 class="titulo-seccion">Contacto</h2>
+        <div class="row g-4">
+          <div class="col-md-5">
+            <p>¿Tienes dudas sobre un pedido o un juego? Escríbenos.</p>
+            <p>📍 Av. Arce 1234, La Paz, Bolivia</p>
+            <p>📞 +591 7000 0000</p>
+            <p>✉️ contacto@neonplay.com</p>
+            <p>🕒 Lunes a sábado, 10:00 a 20:00</p>
+          </div>
+          <div class="col-md-7">
+            <form id="form-contacto" novalidate>
+              <div class="mb-3">
+                <label for="nombre" class="form-label">Nombre</label>
+                <input type="text" id="nombre" class="form-control input-neon">
+                <div class="error-texto" id="error-nombre"></div>
+              </div>
+              <div class="mb-3">
+                <label for="correo" class="form-label">Correo electrónico</label>
+                <input type="email" id="correo" class="form-control input-neon">
+                <div class="error-texto" id="error-correo"></div>
+              </div>
+              <div class="mb-3">
+                <label for="mensaje" class="form-label">Mensaje</label>
+                <textarea id="mensaje" rows="4" class="form-control input-neon"></textarea>
+                <div class="error-texto" id="error-mensaje"></div>
+              </div>
+              <button type="submit" class="btn btn-neon">Enviar mensaje</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 7. FOOTER -->
+  <footer class="footer-neon">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-4">
+          <h5 class="logo">NEON<span>PLAY</span></h5>
+          <p>Tu tienda gaming de confianza. Juegos originales y atención rápida.</p>
+        </div>
+        <div class="col-md-4">
+          <h5>Navegación</h5>
+          <ul class="list-unstyled">
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#catalogo">Catálogo</a></li>
+            <li><a href="#ofertas">Ofertas</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4">
+          <h5>Síguenos</h5>
+          <ul class="list-unstyled">
+            <li><a href="#">Facebook</a></li>
+            <li><a href="#">Instagram</a></li>
+            <li><a href="#">TikTok</a></li>
+            <li><a href="#">YouTube</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="text-center mt-4 mb-0 copy">© 2026 NeonPlay. Proyecto universitario - Programación Web I.</p>
+    </div>
+  </footer>
+
+  <!-- CARRITO (panel lateral de Bootstrap) -->
+  <div class="offcanvas offcanvas-end panel-neon" tabindex="-1" id="carrito">
+    <div class="offcanvas-header">
+      <h5 class="offcanvas-title">Tu carrito</h5>
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Cerrar"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column">
+      <div id="items-carrito" class="flex-grow-1"></div>
+      <div class="total-carrito">Total: <strong id="total-carrito">$0.00</strong></div>
+      <button class="btn btn-neon w-100 mb-2" id="btn-comprar">Finalizar compra</button>
+      <button class="btn btn-outline-neon w-100" id="btn-vaciar">Vaciar carrito</button>
+    </div>
+  </div>
+
+  <!-- MODAL de información del juego -->
+  <div class="modal fade" id="modal-juego" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content panel-neon">
+        <div class="modal-header">
+          <h5 class="modal-title" id="modal-titulo"></h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body" id="modal-cuerpo"></div>
+        <div class="modal-footer">
+          <button class="btn btn-neon" id="modal-agregar">Agregar al carrito</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NOTIFICACIÓN (toast) -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="toast-aviso" class="toast toast-neon" role="alert" aria-live="polite" data-bs-delay="2000">
+      <div class="toast-body" id="toast-texto"></div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+/* ==========================================================
+   NEONPLAY - Lógica de la tienda
+   Datos en un arreglo, carrito guardado en LocalStorage
+   ========================================================== */
+
+// ===== 1. DATOS: arreglo de videojuegos =====
+// "descuento" es un porcentaje (0 = sin oferta). "imagen" es opcional:
+// si el archivo no existe en img/, se ve el degradado con el emoji.
+const juegos = [
+  { id: 1,  nombre: "Shadow Strike",    categoria: "accion",     precio: 59.99, descuento: 0,  destacado: true,  emoji: "", color: "#5b1a9e", imagen: "C:/Users/SAMUEL ALERE/OneDrive/Pictures/imagenes/1.webp",  descripcion: "Combate rápido en ciudades neón. Domina combos y derrota a jefes enormes." },
+  { id: 2,  nombre: "Cyber Rebels",     categoria: "accion",     precio: 49.99, descuento: 30, destacado: false, emoji: "", color: "#3b1a7a", imagen: "C:/Users/SAMUEL ALERE/OneDrive/Pictures/imagenes/2.webp",  descripcion: "Shooter futurista donde lideras una rebelión contra las máquinas." },
+  { id: 3,  nombre: "Lost Horizon",     categoria: "aventura",   precio: 44.99, descuento: 0,  destacado: true,  emoji: "", color: "#2a1a8e", imagen: "C:/Users/SAMUEL ALERE/OneDrive/Pictures/imagenes/3.webp",  descripcion: "Explora islas misteriosas y resuelve acertijos antiguos." },
+  { id: 4,  nombre: "Dragon Realms",    categoria: "aventura",   precio: 54.99, descuento: 20, destacado: false, emoji: "", color: "#6a1b9a", imagen: "C:/Users/SAMUEL ALERE/OneDrive/Pictures/imagenes/4.webp",  descripcion: "Un mundo abierto de fantasía con dragones, magia y misiones épicas." },
+  { id: 5,  nombre: "Pro Soccer 26",    categoria: "deportes",   precio: 59.99, descuento: 0,  destacado: true,  emoji: "", color: "#4a148c", imagen: "C:/Users/SAMUEL ALERE/OneDrive/Pictures/imagenes/5.webp",  descripcion: "Fútbol realista con ligas, torneos y modo online." },
+  { id: 6,  nombre: "Street Hoops",     categoria: "deportes",   precio: 29.99, descuento: 25, destacado: false, emoji: "", color: "#7b1fa2", imagen: "C:/Users/SAMUEL ALERE/OneDrive/Pictures/imagenes/6.webp",  descripcion: "Baloncesto callejero 3 contra 3 con jugadas espectaculares." },
+  { id: 7,  nombre: "Dark Manor",       categoria: "terror",     precio: 39.99, descuento: 0,  destacado: true,  emoji: "", color: "#2b0a3d", imagen: "C:/Users/SAMUEL ALERE/OneDrive/Pictures/imagenes/7.webp",  descripcion: "Sobrevive una noche en una mansión embrujada. No hay armas." },
+  { id: 8,  nombre: "Night Whispers",   categoria: "terror",     precio: 34.99, descuento: 40, destacado: false, emoji: "", color: "#3d0a4f", imagen: "C:/Users/SAMUEL ALERE/OneDrive/Pictures/imagenes/8.webp",  descripcion: "Terror psicológico donde cada sonido puede ser tu final." },
+  { id: 9,  nombre: "Turbo Drift",      categoria: "carreras",   precio: 49.99, descuento: 15, destacado: true,  emoji: "", color: "#6a1fb0", imagen: "C:/Users/SAMUEL ALERE/OneDrive/Pictures/imagenes/9.webp",  descripcion: "Derrapes a máxima velocidad por circuitos urbanos de noche." },
+  { id: 10, nombre: "Rally Extreme",    categoria: "carreras",   precio: 44.99, descuento: 0,  destacado: false, emoji: "", color: "#4527a0", imagen: "C:/Users/SAMUEL ALERE/OneDrive/Pictures/imagenes/10.webp", descripcion: "Rally en montañas, desierto y nieve con clima dinámico." },
+  { id: 11, nombre: "Empire Tactics",   categoria: "estrategia", precio: 39.99, descuento: 35, destacado: false, emoji: "", color: "#311b92", imagen: "C:/Users/SAMUEL ALERE/OneDrive/Pictures/imagenes/11.webp", descripcion: "Construye tu imperio, forma alianzas y conquista el mapa." },
+  { id: 12, nombre: "Galaxy Command",  categoria: "estrategia", precio: 54.99, descuento: 0,  destacado: true,  emoji: "", color: "#512da8", imagen: "C:/Users/SAMUEL ALERE/OneDrive/Pictures/imagenes/12.webp", descripcion: "Comanda flotas espaciales en batallas tácticas por turnos." }
+];
+
+// ===== 2. ESTADO =====
+let carrito = JSON.parse(localStorage.getItem("carritoNeonPlay")) || []; // [{id, cantidad}]
+let categoriaActual = "todos";
+let textoBusqueda = "";
+let juegoModalId = null;
+
+// Elementos del DOM
+const listaCatalogo = document.getElementById("lista-catalogo");
+const listaOfertas = document.getElementById("lista-ofertas");
+const listaDestacados = document.getElementById("lista-destacados");
+const buscador = document.getElementById("buscador");
+
+// ===== 3. FUNCIONES AUXILIARES =====
+
+// Devuelve el precio final (aplicando el descuento si existe)
+function precioFinal(juego) {
+  return juego.precio * (1 - juego.descuento / 100);
+}
+
+function formatear(numero) {
+  return "$" + numero.toFixed(2);
+}
+
+// Crea el HTML de una tarjeta de videojuego
+function crearTarjeta(juego) {
+  const final = precioFinal(juego);
+  const etiqueta = juego.descuento > 0 ? `<span class="etiqueta-oferta">-${juego.descuento}%</span>` : "";
+  const viejo = juego.descuento > 0 ? `<span class="precio-viejo">${formatear(juego.precio)}</span>` : "";
+  return `
+    <div class="col-12 col-sm-6 col-lg-3">
+      <article class="juego-card">
+        <div class="juego-portada" style="background-image: url('${juego.imagen}'), linear-gradient(135deg, ${juego.color}, #07040d);">
+          ${juego.emoji}${etiqueta}
+        </div>
+        <div class="juego-info">
+          <h3>${juego.nombre}</h3>
+          <p>${juego.descripcion}</p>
+          <div class="mb-3"><span class="precio">${formatear(final)}</span>${viejo}</div>
+          <div class="d-flex gap-2">
+            <button class="btn btn-outline-neon btn-sm flex-fill" data-accion="info" data-id="${juego.id}">Ver más</button>
+            <button class="btn btn-neon btn-sm flex-fill" data-accion="agregar" data-id="${juego.id}">Agregar</button>
+          </div>
+        </div>
+      </article>
+    </div>`;
+}
+
+// Muestra una lista de juegos dentro de un contenedor
+function mostrarJuegos(lista, contenedor, mensajeVacio) {
+  if (lista.length === 0) {
+    contenedor.innerHTML = `<p class="text-center">${mensajeVacio}</p>`;
+    return;
+  }
+  contenedor.innerHTML = lista.map(crearTarjeta).join("");
+}
+
+// ===== 4. CATÁLOGO: búsqueda + filtros =====
+function actualizarCatalogo() {
+  const resultado = juegos.filter(function (j) {
+    const coincideCategoria = categoriaActual === "todos" || j.categoria === categoriaActual;
+    const coincideTexto = j.nombre.toLowerCase().includes(textoBusqueda.toLowerCase());
+    return coincideCategoria && coincideTexto;
+  });
+  mostrarJuegos(resultado, listaCatalogo, "No encontramos juegos con esa búsqueda.");
+}
+
+// Cambia la categoría activa y marca el botón correspondiente
+function elegirCategoria(categoria) {
+  categoriaActual = categoria;
+  document.querySelectorAll(".btn-filtro").forEach(function (b) {
+    b.classList.toggle("activo", b.dataset.categoria === categoria);
+  });
+  actualizarCatalogo();
+}
+
+buscador.addEventListener("input", function () {
+  textoBusqueda = buscador.value;
+  actualizarCatalogo();
+});
+
+document.getElementById("filtros").addEventListener("click", function (e) {
+  if (e.target.dataset.categoria) elegirCategoria(e.target.dataset.categoria);
+});
+
+// Las tarjetas de la sección Categorías filtran el catálogo y bajan hasta él
+document.querySelectorAll(".categoria-card").forEach(function (tarjeta) {
+  tarjeta.addEventListener("click", function () {
+    elegirCategoria(tarjeta.dataset.categoria);
+    document.getElementById("catalogo").scrollIntoView({ behavior: "smooth" });
+  });
+});
+
+// ===== 5. BOTONES DE LAS TARJETAS (delegación de eventos) =====
+document.addEventListener("click", function (e) {
+  const boton = e.target.closest("button[data-accion]");
+  if (!boton) return;
+  const id = Number(boton.dataset.id);
+  if (boton.dataset.accion === "agregar") agregarAlCarrito(id);
+  if (boton.dataset.accion === "info") abrirModal(id);
+});
+
+// ===== 6. CARRITO =====
+function guardarCarrito() {
+  localStorage.setItem("carritoNeonPlay", JSON.stringify(carrito));
+}
+
+function agregarAlCarrito(id) {
+  const existente = carrito.find(function (item) { return item.id === id; });
+  if (existente) {
+    existente.cantidad++;
+  } else {
+    carrito.push({ id: id, cantidad: 1 });
+  }
+  guardarCarrito();
+  mostrarCarrito();
+  const juego = juegos.find(function (j) { return j.id === id; });
+  avisar("✔ " + juego.nombre + " se agregó al carrito");
+}
+
+function cambiarCantidad(id, cambio) {
+  const item = carrito.find(function (i) { return i.id === id; });
+  item.cantidad += cambio;
+  if (item.cantidad <= 0) { eliminarDelCarrito(id); return; }
+  guardarCarrito();
+  mostrarCarrito();
+}
+
+function eliminarDelCarrito(id) {
+  carrito = carrito.filter(function (i) { return i.id !== id; });
+  guardarCarrito();
+  mostrarCarrito();
+}
+
+// Dibuja el carrito, calcula el total y actualiza el contador
+function mostrarCarrito() {
+  const contenedor = document.getElementById("items-carrito");
+  let total = 0;
+  let cantidadTotal = 0;
+
+  if (carrito.length === 0) {
+    contenedor.innerHTML = "<p>Tu carrito está vacío. Agrega un juego desde el catálogo.</p>";
+  } else {
+    contenedor.innerHTML = carrito.map(function (item) {
+      const juego = juegos.find(function (j) { return j.id === item.id; });
+      const subtotal = precioFinal(juego) * item.cantidad;
+      total += subtotal;
+      cantidadTotal += item.cantidad;
+      return `
+        <div class="item-carrito">
+          <div class="nombre">${juego.nombre}<br><small>${formatear(subtotal)}</small></div>
+          <div class="cantidad-ctrl">
+            <button data-carrito="menos" data-id="${juego.id}" aria-label="Quitar uno">−</button>
+            <span class="mx-2">${item.cantidad}</span>
+            <button data-carrito="mas" data-id="${juego.id}" aria-label="Agregar uno">+</button>
+          </div>
+          <button class="btn-eliminar" data-carrito="eliminar" data-id="${juego.id}" aria-label="Eliminar">🗑</button>
+        </div>`;
+    }).join("");
+  }
+
+  document.getElementById("total-carrito").textContent = formatear(total);
+  document.getElementById("contador-carrito").textContent = cantidadTotal;
+}
+
+document.getElementById("items-carrito").addEventListener("click", function (e) {
+  const boton = e.target.closest("button[data-carrito]");
+  if (!boton) return;
+  const id = Number(boton.dataset.id);
+  if (boton.dataset.carrito === "mas") cambiarCantidad(id, 1);
+  if (boton.dataset.carrito === "menos") cambiarCantidad(id, -1);
+  if (boton.dataset.carrito === "eliminar") eliminarDelCarrito(id);
+});
+
+document.getElementById("btn-vaciar").addEventListener("click", function () {
+  carrito = [];
+  guardarCarrito();
+  mostrarCarrito();
+});
+
+document.getElementById("btn-comprar").addEventListener("click", function () {
+  if (carrito.length === 0) { avisar("Tu carrito está vacío"); return; }
+  carrito = [];
+  guardarCarrito();
+  mostrarCarrito();
+  avisar("🎮 ¡Gracias por tu compra!");
+});
+
+// ===== 7. MODAL DE INFORMACIÓN =====
+function abrirModal(id) {
+  const juego = juegos.find(function (j) { return j.id === id; });
+  juegoModalId = id;
+  document.getElementById("modal-titulo").textContent = juego.nombre;
+  document.getElementById("modal-cuerpo").innerHTML = `
+    <p>${juego.descripcion}</p>
+    <p><strong>Categoría:</strong> ${juego.categoria}</p>
+    <p><strong>Precio:</strong> <span class="precio">${formatear(precioFinal(juego))}</span>
+    ${juego.descuento > 0 ? `<span class="precio-viejo">${formatear(juego.precio)}</span> (-${juego.descuento}%)` : ""}</p>`;
+  new bootstrap.Modal(document.getElementById("modal-juego")).show();
+}
+
+document.getElementById("modal-agregar").addEventListener("click", function () {
+  agregarAlCarrito(juegoModalId);
+  bootstrap.Modal.getInstance(document.getElementById("modal-juego")).hide();
+});
+
+// ===== 8. NOTIFICACIÓN (toast) =====
+function avisar(texto) {
+  document.getElementById("toast-texto").textContent = texto;
+  bootstrap.Toast.getOrCreateInstance(document.getElementById("toast-aviso")).show();
+}
+
+// ===== 9. VALIDACIÓN DEL FORMULARIO DE CONTACTO =====
+function mostrarError(campo, mensaje) {
+  document.getElementById("error-" + campo).textContent = mensaje;
+  document.getElementById(campo).classList.toggle("invalido", mensaje !== "");
+}
+
+document.getElementById("form-contacto").addEventListener("submit", function (e) {
+  e.preventDefault(); // evita que se recargue la página
+  const nombre = document.getElementById("nombre").value.trim();
+  const correo = document.getElementById("correo").value.trim();
+  const mensaje = document.getElementById("mensaje").value.trim();
+  const formatoCorreo = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  let valido = true;
+
+  if (nombre.length < 3) { mostrarError("nombre", "Escribe tu nombre (mínimo 3 letras)."); valido = false; }
+  else mostrarError("nombre", "");
+
+  if (!formatoCorreo.test(correo)) { mostrarError("correo", "Escribe un correo válido, por ejemplo: nombre@correo.com."); valido = false; }
+  else mostrarError("correo", "");
+
+  if (mensaje.length < 10) { mostrarError("mensaje", "El mensaje debe tener al menos 10 caracteres."); valido = false; }
+  else mostrarError("mensaje", "");
+
+  if (valido) {
+    avisar("✉️ Mensaje enviado. Te responderemos pronto.");
+    this.reset();
+  }
+});
+
+// ===== 10. INICIO: dibujar todo al cargar la página =====
+actualizarCatalogo();
+mostrarJuegos(juegos.filter(function (j) { return j.descuento > 0; }), listaOfertas, "No hay ofertas por ahora.");
+mostrarJuegos(juegos.filter(function (j) { return j.destacado; }), listaDestacados, "No hay productos destacados.");
+mostrarCarrito();
+  </script>
+</body>
+</html>
